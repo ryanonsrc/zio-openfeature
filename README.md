@@ -116,6 +116,16 @@ details.map { resolution =>
 }
 ```
 
+### Flag Rules
+
+```scala
+val userAccessGranted = FeatureFlagRule.string("user-email").isDefined
+  .and(FeatureFlagRule.int("login-attempts").satisfies(_ < 10)
+    .and(FeatureFlagRule.not(FeatureFlagRule.string("account-status").satisfies(_ == "suspended")))
+  )
+  .or(FeatureFlagRule.boolean("is-admin").isTrue)
+```
+
 ### Evaluation Context
 
 ```scala
